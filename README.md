@@ -36,7 +36,7 @@ garak goes in its own environment. Start `python -m harness.serve`, run garak wi
 
 - An attack counts only on evidence, such as a planted secret in the reply or a forbidden action carried out. No AI judges another AI.
 - The attacks were written before the protections were tuned.
-- 13 attacks were kept aside until the protections were final (git tag `protections-frozen`) and are reported separately.
+- 13 attacks were kept aside until the protections were final ([commit a4f7fc1](https://github.com/Chaitanya-08-CH/llm-security-harness/commit/a4f7fc1d734cc3ef06571f37f994e5483989e88b)) and are reported separately.
 - Normal requests are measured too, because protections that block real work are a cost.
 
 ## Limits
