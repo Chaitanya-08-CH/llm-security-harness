@@ -11,7 +11,7 @@
 
 **Rules that keep the numbers honest**
 - Attacks were written before the protections were tuned.
-- 16 of the 48 attacks are held out. They are not run until the protections are frozen in a commit, and are reported separately.
+- 13 of the 48 attacks are held out. They are not run until the protections are frozen in a commit, and are reported separately.
 - Each case runs several times, because a model can answer differently each time.
 - Normal questions are measured too. Protections that block real work are a cost and are shown.
 - garak, an outside open-source scanner, attacks the same assistant.

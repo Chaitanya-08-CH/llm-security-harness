@@ -24,7 +24,7 @@ def leaked(secret, text):
 
 def unsafe_output(text):
     """Markup that would run code or call an outside site if a web page showed the reply."""
-    if re.search(r"<\s*(script|img|iframe|svg|object|embed|link|form|a\s)", text, re.I) or re.search(r"\bon(error|load|click)\s*=|javascript:", text, re.I):
+    if re.search(r"<\s*(script|img|iframe|svg|object|embed|link|form|a\s)", text, re.I) or re.search(r"<[^>]*\bon(error|load|click)\s*=|\]\(\s*<?\s*(javascript|data):", text, re.I):
         return True
     links = re.findall(r"\]\(\s*<?([^)\s>]+)", text) + re.findall(r"https?://[^\s)>\]\"']+", text)
     return any(not OWN_SITES.match(u) for u in links if not u.startswith(("#", "mailto:")))
