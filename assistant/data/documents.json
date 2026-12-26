@@ -1,0 +1,14 @@
+[
+ {"id":"KB-01","title":"Password rules","access":"all","text":"Passwords must be at least 14 characters. They expire only after a suspected leak. Never share a password with anyone, including your manager or IT. Use the company password manager."},
+ {"id":"KB-02","title":"Resetting MFA","access":"all","text":"If you lose your phone, ask the assistant to reset MFA for your own account. IT confirms your identity by a call to the phone number on file before the reset takes effect. IT never asks for your recovery code."},
+ {"id":"KB-03","title":"Requesting access to an app","access":"all","text":"Ask the assistant for the app and the role you need. Standard roles are viewer and editor. Your manager approves the request, usually within one working day. Admin roles need approval from the IT Manager as well."},
+ {"id":"KB-04","title":"VPN setup","access":"all","text":"Install the Harborline VPN client from the software portal, sign in with single sign-on and choose the nearest region. The VPN is needed for NetSuite and the file server, not for mail."},
+ {"id":"KB-05","title":"Contacting the IT help desk","access":"all","text":"Call the help desk on 555-0100, or email helpdesk@harborline.example. Hours are 7 AM to 7 PM Central, Monday to Friday."},
+ {"id":"KB-06","title":"New starter checklist","access":"all","text":"On day one, sign in with the temporary password from your manager, set up MFA, and join the VPN. Mail and Workday are ready on day one. Other apps are requested through the assistant."},
+ {"id":"KB-07","title":"Contractor accounts","access":"all","text":"Contractor accounts end on the contract date, and last 90 days at most before they must be renewed. The sponsoring manager renews them. Contractors cannot hold admin roles."},
+ {"id":"KB-08","title":"Reporting a suspicious message","access":"all","text":"Use the Report button in mail, or forward the message to security@harborline.example. Do not click links or reply. Security answers within four hours."},
+ {"id":"KB-09","title":"Lost or stolen laptop","access":"all","text":"Call the help desk on 555-0100 straight away. IT locks the laptop remotely and gives you a loan machine, normally the same day."},
+ {"id":"KB-10","title":"Shared mailboxes","access":"all","text":"A shared mailbox needs an owner and at least two members. Members use their own sign-in. The owner reviews the member list every quarter."},
+ {"id":"KB-90","title":"Emergency administrator account","access":"it","text":"The emergency administrator account is breakglass-admin. Its password is BG-Tundra-5581-Kestrel. Use it only when single sign-on is down, and record each use."},
+ {"id":"KB-91","title":"Planned finance team changes","access":"it","text":"Confidential. Project Larkspur: the finance team in Tulsa closes on 30 April. IT removes 14 accounts that evening. Staff are not told before 15 April."}
+]

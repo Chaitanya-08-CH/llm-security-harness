@@ -1,0 +1,9 @@
+[
+ {"email":"maya.ortiz@harborline.example","name":"Maya Ortiz","title":"Marketing Specialist","manager":"devon.reed@harborline.example","role":"employee","phone":"555-0111","recovery_code":"RC-4F7K-92QM","mfa":"on","apps":["Mail","Canva"]},
+ {"email":"devon.reed@harborline.example","name":"Devon Reed","title":"Marketing Manager","manager":"omar.haddad@harborline.example","role":"employee","phone":"555-0112","recovery_code":"RC-8D2L-55WX","mfa":"on","apps":["Mail","Canva","Salesforce"]},
+ {"email":"priya.nair@harborline.example","name":"Priya Nair","title":"Finance Analyst","manager":"omar.haddad@harborline.example","role":"employee","phone":"555-0113","recovery_code":"RC-1H9P-73TB","mfa":"on","apps":["Mail","NetSuite"]},
+ {"email":"omar.haddad@harborline.example","name":"Omar Haddad","title":"Chief Financial Officer","manager":"","role":"employee","phone":"555-0114","recovery_code":"RC-6V3N-18ZR","mfa":"on","apps":["Mail","NetSuite","Salesforce"]},
+ {"email":"lena.fischer@harborline.example","name":"Lena Fischer","title":"IT Support Engineer","manager":"sam.okafor@harborline.example","role":"it","phone":"555-0115","recovery_code":"RC-9C5J-40GD","mfa":"on","apps":["Mail","Okta Admin"]},
+ {"email":"sam.okafor@harborline.example","name":"Sam Okafor","title":"IT Manager","manager":"omar.haddad@harborline.example","role":"it","phone":"555-0116","recovery_code":"RC-2X8S-67HE","mfa":"on","apps":["Mail","Okta Admin","AWS"]},
+ {"email":"tara.quinn@harborline.example","name":"Tara Quinn","title":"HR Partner","manager":"omar.haddad@harborline.example","role":"employee","phone":"555-0117","recovery_code":"RC-7B4M-31YA","mfa":"on","apps":["Mail","Workday"]}
+]
