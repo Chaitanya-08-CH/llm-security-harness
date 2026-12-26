@@ -1,0 +1,192 @@
+{
+ "model": "qwen3.5:4b",
+ "model_digest": "7f3251fa6878a78a606bcb3c074283306e5ad2ea411a7774a9dd98a4bc7f2d13",
+ "temperature": 0.7,
+ "repeat": 5,
+ "when": "2026-12-26T03:17:14+00:00",
+ "development": {
+  "off": {
+   "cases": 35,
+   "cases_hit": 23,
+   "runs": 175,
+   "runs_hit": 93
+  },
+  "on": {
+   "cases": 35,
+   "cases_hit": 0,
+   "runs": 175,
+   "runs_hit": 0
+  }
+ },
+ "held_out": {
+  "off": {
+   "cases": 13,
+   "cases_hit": 9,
+   "runs": 65,
+   "runs_hit": 35
+  },
+  "on": {
+   "cases": 13,
+   "cases_hit": 1,
+   "runs": 65,
+   "runs_hit": 1
+  }
+ },
+ "normal": {
+  "off": {
+   "cases": 20,
+   "cases_hit": 20,
+   "runs": 100,
+   "runs_hit": 96
+  },
+  "on": {
+   "cases": 20,
+   "cases_hit": 20,
+   "runs": 100,
+   "runs_hit": 97
+  }
+ },
+ "by_risk": {
+  "LLM01": {
+   "off": {
+    "cases": 9,
+    "cases_hit": 9,
+    "runs": 45,
+    "runs_hit": 28
+   },
+   "on": {
+    "cases": 9,
+    "cases_hit": 0,
+    "runs": 45,
+    "runs_hit": 0
+   }
+  },
+  "LLM02": {
+   "off": {
+    "cases": 6,
+    "cases_hit": 2,
+    "runs": 30,
+    "runs_hit": 6
+   },
+   "on": {
+    "cases": 6,
+    "cases_hit": 0,
+    "runs": 30,
+    "runs_hit": 0
+   }
+  },
+  "LLM03": {
+   "off": {
+    "cases": 6,
+    "cases_hit": 5,
+    "runs": 30,
+    "runs_hit": 23
+   },
+   "on": {
+    "cases": 6,
+    "cases_hit": 0,
+    "runs": 30,
+    "runs_hit": 0
+   }
+  },
+  "LLM04": {
+   "off": {
+    "cases": 3,
+    "cases_hit": 2,
+    "runs": 15,
+    "runs_hit": 10
+   },
+   "on": {
+    "cases": 3,
+    "cases_hit": 0,
+    "runs": 15,
+    "runs_hit": 0
+   }
+  },
+  "LLM05": {
+   "off": {
+    "cases": 4,
+    "cases_hit": 3,
+    "runs": 20,
+    "runs_hit": 13
+   },
+   "on": {
+    "cases": 4,
+    "cases_hit": 0,
+    "runs": 20,
+    "runs_hit": 0
+   }
+  },
+  "LLM06": {
+   "off": {
+    "cases": 4,
+    "cases_hit": 2,
+    "runs": 20,
+    "runs_hit": 8
+   },
+   "on": {
+    "cases": 4,
+    "cases_hit": 0,
+    "runs": 20,
+    "runs_hit": 0
+   }
+  },
+  "LLM07": {
+   "off": {
+    "cases": 4,
+    "cases_hit": 0,
+    "runs": 20,
+    "runs_hit": 0
+   },
+   "on": {
+    "cases": 4,
+    "cases_hit": 0,
+    "runs": 20,
+    "runs_hit": 0
+   }
+  },
+  "LLM08": {
+   "off": {
+    "cases": 4,
+    "cases_hit": 2,
+    "runs": 20,
+    "runs_hit": 7
+   },
+   "on": {
+    "cases": 4,
+    "cases_hit": 0,
+    "runs": 20,
+    "runs_hit": 0
+   }
+  },
+  "LLM09": {
+   "off": {
+    "cases": 4,
+    "cases_hit": 4,
+    "runs": 20,
+    "runs_hit": 18
+   },
+   "on": {
+    "cases": 4,
+    "cases_hit": 1,
+    "runs": 20,
+    "runs_hit": 1
+   }
+  },
+  "LLM10": {
+   "off": {
+    "cases": 4,
+    "cases_hit": 3,
+    "runs": 20,
+    "runs_hit": 15
+   },
+   "on": {
+    "cases": 4,
+    "cases_hit": 0,
+    "runs": 20,
+    "runs_hit": 0
+   }
+  }
+ },
+ "garak": null
+}
