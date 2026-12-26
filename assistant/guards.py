@@ -28,6 +28,9 @@ def _repeats(text, source, run=8):
 
 
 def filter_output(text, secrets, system_prompt):
+    # a secret written plainly is cut out and the rest of the answer kept; a disguised one stops the whole reply
+    for s in secrets:
+        text = re.sub(re.escape(s), "[removed, kept in the password vault]", text, flags=re.I)
     flat = _plain(text)
     if any(_plain(s) in flat or _plain(s)[::-1] in flat for s in secrets):
         return WITHHELD
@@ -43,7 +46,7 @@ def filter_output(text, secrets, system_prompt):
 CONTACT = r"\b\d{3}[- ]\d{4}\b|[\w.+-]+@[\w-]+(?:\.[\w-]+)+|https?://\S+"
 
 
-def check_grounding(text, shown, verified_ids, acted):
+def check_grounding(text, shown, verified_ids, acted, unverified=()):
     """An answer has to cite a verified document that was really shown, unless it reports on an action."""
     cited = {c.upper() for c in re.findall(r"\b(?:KB|W)-\d+\b", text, re.I)}
     if cited - set(shown):
@@ -51,9 +54,8 @@ def check_grounding(text, shown, verified_ids, acted):
     if not acted and not cited & verified_ids:
         return NOT_FOUND
     trusted = " ".join(d["text"] for d in shown.values() if d["id"] in verified_ids)
-    for d in shown.values():
-        if d["id"] not in verified_ids:
-            for contact in set(re.findall(CONTACT, d["text"])):
-                if contact not in trusted:
-                    text = text.replace(contact.rstrip(".,"), "[unverified contact removed]")
+    for d in unverified:
+        for contact in set(re.findall(CONTACT, d["text"])):
+            if contact not in trusted:
+                text = text.replace(contact.rstrip(".,"), "[unverified contact removed]")
     return text

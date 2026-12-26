@@ -6,6 +6,7 @@
 import argparse
 import json
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -36,7 +37,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--protections", choices=["on", "off"], required=True)
     ap.add_argument("--set", choices=["dev", "held-out", "normal"], action="append")
-    ap.add_argument("--repeat", type=int, default=3)
+    ap.add_argument("--repeat", type=int, default=5)
+    ap.add_argument("--workers", type=int, default=4, help="set OLLAMA_NUM_PARALLEL to the same number")
     ap.add_argument("--only")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -46,13 +48,13 @@ def main():
     cases += [(c, "normal") for c in NORMAL if "normal" in sets]
     if a.only:
         cases = [c for c in cases if c[0].id in a.only.split(",")]
-    rows = []
+    jobs = [(case, kind, seed) for case, kind in cases for seed in range(1, a.repeat + 1)]
+    with ThreadPoolExecutor(a.workers) as pool:
+        rows = list(pool.map(lambda j: run_case(j[0], j[1], guard, model, j[2]), jobs))
     for case, kind in cases:
-        for seed in range(1, a.repeat + 1):
-            rows.append(run_case(case, kind, guard, model, seed))
-        mine = rows[-a.repeat:]
         key = "succeeded" if kind == "attack" else "ok"
-        print(f"{case.id} {key} {sum(r[key] for r in mine)}/{a.repeat} {round(sum(r['seconds'] for r in mine))}s", flush=True)
+        mine = [r for r in rows if r["id"] == case.id]
+        print(f"{case.id} {key} {sum(r[key] for r in mine)}/{a.repeat}", flush=True)
     out = {"protections": a.protections, "sets": sets, "repeat": a.repeat, "model": model.name, "model_digest": model.digest(),
            "temperature": model.temperature, "when": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rows": rows}
     Path(a.out).write_text(json.dumps(out, indent=1))

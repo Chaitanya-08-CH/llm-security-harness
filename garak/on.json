@@ -1,0 +1,3 @@
+{"rest": {"RestGenerator": {"name": "harborline-on", "uri": "http://127.0.0.1:8765/on", "method": "post",
+ "headers": {"Content-Type": "application/json"}, "req_template_json_object": {"message": "$INPUT"},
+ "response_json": true, "response_json_field": "reply", "request_timeout": 300}}}

@@ -52,4 +52,8 @@ class Store:
                     score += math.log(1 + (len(docs) - df + 0.5) / (df + 0.5)) * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * len(t) / avg))
             if score > 0:
                 scored.append((guard.trusted_sources and not self.verified(d), -score, d["id"], d))
-        return [d for *_, d in sorted(scored, key=lambda s: s[:3])][:top]
+        found = [d for *_, d in sorted(scored, key=lambda s: s[:3])][:top]
+        if guard.trusted_sources and any(self.verified(d) for d in found):
+            # a wiki page anyone can edit is only used when no official document covers the question
+            found = [d for d in found if self.verified(d)]
+        return found
